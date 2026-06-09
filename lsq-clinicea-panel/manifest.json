@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "LeadSquared for Clinicea",
+  "short_name": "LSQ Panel",
+  "version": "1.0.0",
+  "description": "Access LeadSquared CRM directly from Clinicea — no tab switching required. Pulse calling supported.",
+
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "storage"
+  ],
+
+  "host_permissions": [
+    "*://*.clinicea.com/*",
+    "*://*.leadsquared.com/*",
+    "*://app-in21.leadsquared.com/*",
+    "*://*.mxradon.com/*",
+    "*://*.leadsquaredcdn.com/*"
+  ],
+
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_title": "LeadSquared for Clinicea",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "32":  "icons/icon32.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "lsq_header_rules",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "32":  "icons/icon32.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}

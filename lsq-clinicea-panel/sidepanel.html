@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadSquared CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+
+  <!-- ── Header Bar ──────────────────────────────────────────────────────── -->
+  <header class="panel-header" id="panel-header">
+    <div class="header-left">
+      <!-- LSQ Logo / Wordmark -->
+      <div class="lsq-brand">
+        <svg class="lsq-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#E84025" stroke="#E84025" stroke-width="0.5" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">LeadSquared</span>
+      </div>
+
+      <!-- Connection status indicator -->
+      <div class="status-wrapper" id="status-wrapper" title="Connection status">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="status-label" id="status-label">Connecting…</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <!-- Reload button -->
+      <button class="icon-btn" id="btn-reload" title="Reload LeadSquared" aria-label="Reload">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+        </svg>
+      </button>
+
+      <!-- Pop out button -->
+      <button class="icon-btn" id="btn-popout" title="Open in full tab" aria-label="Open full">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+          <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Loading Overlay ──────────────────────────────────────────────────── -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="spinner-container">
+      <div class="spinner"></div>
+      <div class="loading-logo">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#E84025"/>
+        </svg>
+      </div>
+    </div>
+    <p class="loading-text">Loading LeadSquared…</p>
+    <p class="loading-sub">Connecting to your CRM</p>
+  </div>
+
+  <!-- ── Error State ───────────────────────────────────────────────────────── -->
+  <div class="error-overlay" id="error-overlay" hidden>
+    <div class="error-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+      </svg>
+    </div>
+    <h3 class="error-title">Unable to load LeadSquared</h3>
+    <p class="error-desc" id="error-desc">
+      LeadSquared could not be embedded. This may be due to a login session expiry
+      or network issue.
+    </p>
+    <div class="error-actions">
+      <button class="btn-primary" id="btn-retry">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+          <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1z" clip-rule="evenodd"/>
+        </svg>
+        Try Again
+      </button>
+      <button class="btn-secondary" id="btn-open-tab">
+        Open in New Tab ↗
+      </button>
+    </div>
+
+    <!-- Troubleshooting hint -->
+    <details class="troubleshoot">
+      <summary>Troubleshooting tips</summary>
+      <ul>
+        <li>Make sure you're logged in to LeadSquared</li>
+        <li>Ask your LSQ admin to disable <em>"Disable access of LSQ App in iFrame"</em> in LSQ Settings → Profile → Advanced Configuration</li>
+        <li>Check your internet connection</li>
+        <li>Try clicking "Open in New Tab" to log in at <em>app-in21.leadsquared.com</em>, then come back</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- ── Main iframe ───────────────────────────────────────────────────────── -->
+  <div class="iframe-container" id="iframe-container">
+    <iframe
+      id="lsq-frame"
+      src=""
+      allow="microphone; camera; clipboard-read; clipboard-write; fullscreen; autoplay"
+      allowfullscreen
+      sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-top-navigation-by-user-activation"
+      title="LeadSquared CRM"
+    ></iframe>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
